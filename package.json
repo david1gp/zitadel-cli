@@ -52,6 +52,8 @@
     "type-check": "bun check",
     "build": "rm -rf ./dist && tsc -p ./tsconfig.lib.json",
     "deploy": "bash ./ops/deploy.sh",
+    "deploy:cli": "bash ./ops/deploy-cli.sh",
+    "test:deploy-cli": "bash ./test/deployCliShell.test.sh",
     "release": "bash ./ops/release.sh",
     "format": "biome format --write src test package.json tsconfig.json tsconfig.lib.json biome.json bunfig.toml cliff.toml buf.gen.yaml",
     "format:check": "biome format src test package.json tsconfig.json tsconfig.lib.json biome.json bunfig.toml cliff.toml buf.gen.yaml"
