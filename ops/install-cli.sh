@@ -191,6 +191,11 @@ else
   } > "$staging_dir/$LAUNCHER_NAME"
 fi
 chmod 0755 "$staging_dir/$LAUNCHER_NAME"
+# mktemp -d creates the staging directory 0700; every system release must be
+# world-readable so all users can traverse and execute it.
+if ((system_mode)); then
+  chmod 0755 "$staging_dir"
+fi
 
 if ((system_mode)) && [[ "$(id -u)" == "0" ]]; then
   chown -R root:root "$staging_dir"

@@ -67,6 +67,9 @@ assert_exists "$ZITADEL_CLI_SYSTEM_BIN_DIR/zitadel-cli"
 [[ -x "$release_dir/zitadel-cli" ]] || fail 'The launcher is not executable'
 [[ -x "$release_dir/zitadel-cli.bundle" ]] || fail 'The bundle is not executable'
 
+# System releases must be traversable and executable by every user, not just root.
+[[ "$(stat -c %a "$release_dir")" == "755" ]] || fail 'The release directory is not world-readable'
+
 # The system launcher resolves Bun at install time and never from a user home.
 launcher_content="$(cat "$release_dir/zitadel-cli")"
 assert_not_contains "$launcher_content" '$HOME'
