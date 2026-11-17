@@ -43,6 +43,8 @@ pnpm-lock.yaml
 # Dotenv and local secret files
 .env
 .env.*
+!.env.deploy-cli.example
+.env.deploy-cli
 
 # npm publishing
 .npmrc
