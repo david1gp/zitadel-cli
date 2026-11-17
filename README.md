@@ -333,13 +333,51 @@ bun run type-check
 bun run test
 bun run test:w
 bun run build           # clean dist/ and emit JS, declarations, and maps
-bun run deploy          # format check, type-check, tests, and build
+bun run deploy          # format check, type-check, tests, build, and CLI deployment
+bun run deploy:cli      # deploy the CLI to the configured targets
+bun run test:deploy-cli # shell tests for the deployment scripts
 ```
 
 `bun run release [version]` runs the build, creates a changelog from Git history, updates the package version,
 commits and tags on `main`, pushes the branch and tags, and creates the GitHub release. It requires authenticated
 `gh` and `git cliff`. The release script does not run `npm publish`; publish the package through the repository's
 configured package-publishing workflow after the preflight.
+
+## Deploying the CLI
+
+`bun run deploy:cli` installs the CLI on every configured target. The CLI is built once as a single Bun bundle and
+the same artifact is installed everywhere, so a machine never mixes artifacts from different releases.
+
+Targets are configured in `.env.deploy-cli` (gitignored, see [`.env.deploy-cli.example`](./.env.deploy-cli.example))
+or in the file named by `ZITADEL_CLI_DEPLOY_ENV_FILE`. The file is parsed as text, never sourced; exported
+environment variables override it.
+
+| Variable                   | Meaning                                                            |
+| -------------------------- | ------------------------------------------------------------------ |
+| `ZITADEL_CLI_DEPLOY_TARGETS`   | Space separated list of targets to install on.                |
+| `ZITADEL_CLI_REQUIRED_TARGETS` | Targets whose failure fails the run; other targets only warn. |
+| `ZITADEL_CLI_SYSTEM_PREFIX`    | System-wide install prefix (default `/opt`).                  |
+| `ZITADEL_CLI_SYSTEM_BIN_DIR`   | System-wide binary directory (default `/usr/local/bin`).      |
+
+Supported targets:
+
+| Target            | Result                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `local`           | Install for the current user in `~/.local/share/zitadel-cli` and `~/.local/bin`. |
+| `system`          | Install system-wide on this machine; requires root.                          |
+| `user@host`       | Install for that user on a remote machine over SSH.                           |
+| `user@host:system`| Install system-wide on a remote machine over SSH; the SSH user must be root. |
+
+```sh
+bun run deploy:cli --dry-run                 # show the resolved targets without changing anything
+bun run deploy:cli --require-target user@host # assert that a target is part of the deployment
+```
+
+A system-wide install keeps the last three releases under
+`${ZITADEL_CLI_SYSTEM_PREFIX}/zitadel-cli/releases/`, activates the new release through an atomic
+`current` symlink, and links `${ZITADEL_CLI_SYSTEM_BIN_DIR}/zitadel-cli` to it. The new release is verified with
+`--version` before it is activated. Per-user configuration stays in `~/.config/zitadel-cli/` and is never touched
+by the deployment.
 
 ## License
 
