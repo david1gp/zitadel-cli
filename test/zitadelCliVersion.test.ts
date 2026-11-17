@@ -10,6 +10,11 @@ function processForOutput(output: string[], errors: string[]) {
   }
 }
 
+const expectedRuntimeRequirements =
+  Object.entries((pkg as { engines?: Record<string, string> }).engines ?? {})
+    .map(([runtime, requirement]) => `${runtime} ${requirement}`)
+    .join(", ") || "unavailable"
+
 test("preserves plain --version output", async () => {
   const output: string[] = []
   const errors: string[] = []
@@ -34,7 +39,7 @@ test("renders verbose metadata without credentials or network access", async () 
   expect(rendered).toContain(`project: ${pkg.homepage}`)
   expect(rendered).toContain("installation type: development checkout")
   expect(rendered).toContain(`runtime: bun ${Bun.version}`)
-  expect(rendered).toContain("runtime requirements: node >=22, bun >=1.3.0")
+  expect(rendered).toContain(`runtime requirements: ${expectedRuntimeRequirements}`)
   expect(rendered).toContain(`platform: ${process.platform} ${process.arch} (OS release `)
   expect(rendered).toMatch(/executable: .+\nexecutable target: .+\n/)
   expect(rendered).not.toContain("build details:")
