@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { create } from "@bufbuild/protobuf"
+import { create, fromBinary, toBinary } from "@bufbuild/protobuf"
 import type { StreamRequest, Transport, UnaryRequest, UnaryResponse } from "@connectrpc/connect"
 import { parse as yamlParse } from "yaml"
 import {
@@ -25,6 +25,53 @@ describe("UserService.RetrieveIdentityProviderIntent", () => {
 
     expect(result.data.idpIntentId).toBe("intent-1")
     expect(result.data.idpIntentToken).toBe("token-1")
+  })
+
+  test("sends a 500 character identity provider intent token unchanged", async () => {
+    const token = "x".repeat(500)
+    let received: { path: string; body: unknown } | undefined
+    const server = Bun.serve({
+      hostname: "127.0.0.1",
+      port: 0,
+      async fetch(request) {
+        const message = fromBinary(
+          RetrieveIdentityProviderIntentRequestSchema,
+          new Uint8Array(await request.arrayBuffer()),
+        )
+        received = {
+          path: new URL(request.url).pathname,
+          body: { idpIntentId: message.idpIntentId, idpIntentToken: message.idpIntentToken },
+        }
+        return new Response(
+          toBinary(
+            RetrieveIdentityProviderIntentResponseSchema,
+            create(RetrieveIdentityProviderIntentResponseSchema, {
+              userId: "user-1",
+            }),
+          ),
+          { headers: { "Content-Type": "application/proto" } },
+        )
+      },
+    })
+    try {
+      const parsed = await userRetrieveIdentityProviderIntentRequestParse({
+        json: JSON.stringify({ idpIntentId: "intent-1", idpIntentToken: token }),
+      })
+      expect(parsed.success).toBe(true)
+      if (!parsed.success) return
+
+      const result = await userServiceRetrieveIdentityProviderIntent({
+        config: { baseUrl: server.url.origin, token: "token" },
+        request: parsed.data,
+      })
+      expect(result.success).toBe(true)
+      expect(received).toEqual({
+        path: "/zitadel.user.v2.UserService/RetrieveIdentityProviderIntent",
+        body: { idpIntentId: "intent-1", idpIntentToken: token },
+      })
+    } finally {
+      server.stop(true)
+    }
   })
 
   test("returns JSON and YAML using protobuf serialization", () => {
