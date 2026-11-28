@@ -239,8 +239,7 @@ export type OIDCConfiguration = Message<"zitadel.application.v2.OIDCConfiguratio
    * IOS is iOS Associated Domains / passkey trust config.
    * Served in /.well-known/apple-app-site-association as webcredentials.apps entry
    * "{team_id}.{bundle_id}" (Apple's full App ID = Team ID prefix + Bundle ID).
-   * That response may be HTTP-cached (Cache-Control), and platform verifiers may cache longer;
-   * changes can take time to take effect.
+   * Platform verifiers may cache the file; changes can take time to take effect.
    *
    * @generated from field: zitadel.application.v2.IOSAppLinkConfig ios = 22;
    */
@@ -248,9 +247,8 @@ export type OIDCConfiguration = Message<"zitadel.application.v2.OIDCConfiguratio
 
   /**
    * Android is Android Digital Asset Links / passkey trust config.
-   * Served in /.well-known/assetlinks.json for delegate_permission/common.get_login_creds.
-   * That response may be HTTP-cached (Cache-Control), and platform verifiers may cache longer;
-   * changes can take time to take effect.
+   * Served in /.well-known/assetlinks.json for delegate_permission/common.handle_all_urls and delegate_permission/common.get_login_creds.
+   * Platform verifiers may cache the file; changes can take time to take effect.
    *
    * @generated from field: zitadel.application.v2.AndroidAppLinkConfig android = 23;
    */
@@ -268,8 +266,7 @@ export const OIDCConfigurationSchema: GenMessage<OIDCConfiguration> = /*@__PURE_
  * IOSAppLinkConfig is iOS Associated Domains / passkey trust config.
  * Served in /.well-known/apple-app-site-association as webcredentials.apps entry
  * "{team_id}.{bundle_id}" (Apple's full App ID = Team ID prefix + Bundle ID).
- * That response may be HTTP-cached (Cache-Control), and platform verifiers may cache longer;
- * changes can take time to take effect.
+ * Platform verifiers may cache the file; changes can take time to take effect.
  *
  * @generated from message zitadel.application.v2.IOSAppLinkConfig
  */
@@ -302,9 +299,8 @@ export const IOSAppLinkConfigSchema: GenMessage<IOSAppLinkConfig> = /*@__PURE__*
 
 /**
  * AndroidAppLinkConfig is Android Digital Asset Links / passkey trust config.
- * Served in /.well-known/assetlinks.json for delegate_permission/common.get_login_creds.
- * That response may be HTTP-cached (Cache-Control), and platform verifiers may cache longer;
- * changes can take time to take effect.
+ * Served in /.well-known/assetlinks.json for delegate_permission/common.handle_all_urls and delegate_permission/common.get_login_creds.
+ * Platform verifiers may cache the file; changes can take time to take effect.
  *
  * @generated from message zitadel.application.v2.AndroidAppLinkConfig
  */

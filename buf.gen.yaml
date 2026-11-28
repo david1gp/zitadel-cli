@@ -1,7 +1,7 @@
 version: v2
 clean: true
 inputs:
-  - tarball: https://github.com/zitadel/zitadel/archive/a9311b8c702531832575351a663e98a2242778e5.tar.gz
+  - tarball: https://github.com/zitadel/zitadel/archive/602e546331ac4e88a5958e5c78c8bc263c39ce61.tar.gz
     compression: gzip
     strip_components: 1
     subdir: proto

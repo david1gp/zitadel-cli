@@ -8,7 +8,7 @@ legacy v1 compatibility operations, including user project-role grants.
 
 ## What it supports
 
-The supported API contract is pinned to ZITADEL **v4.17.1**. Use ZITADEL v4.17.1 or newer. Newer instances
+The supported API contract is pinned to ZITADEL **v4.20.6**. Use ZITADEL v4.17.1 or newer. Newer instances
 may work when their contracts remain compatible, but a changed API is not automatically added to this package's
 catalog.
 
