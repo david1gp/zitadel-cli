@@ -1,6 +1,7 @@
 export * from "./addGoogleProvider.js"
 export { AdminService } from "./adminService.js"
 export * from "./listIDPs.js"
+export * from "./settingsEmailProvider.js"
 export * from "./legacyActions.js"
 export * from "./userGrantServiceAddUserGrant.js"
 export * from "./userGrantServiceDeleteUserGrant.js"
