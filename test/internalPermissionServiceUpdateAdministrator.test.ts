@@ -9,8 +9,8 @@ import {
 } from "../src/generated/zitadel/internal_permission/v2/internal_permission_service_pb.js"
 import { messageSerialize } from "../src/output/messageSerialize.js"
 import { zitadelBearerInterceptorCreate } from "../src/transport/zitadelBearerInterceptorCreate.js"
-import { internalPermissionUpdateAdministratorRequestParse } from "../src/v2/internalPermissionUpdateAdministratorRequestParse.js"
 import { internalPermissionServiceUpdateAdministrator } from "../src/v2/internalPermissionServiceUpdateAdministrator.js"
+import { internalPermissionUpdateAdministratorRequestParse } from "../src/v2/internalPermissionUpdateAdministratorRequestParse.js"
 
 describe("InternalPermissionService.UpdateAdministrator", () => {
   test("parses the generated protobuf JSON request", async () => {

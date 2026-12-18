@@ -1,6 +1,6 @@
 import { UpdateTargetResponseSchema } from "../generated/zitadel/action/v2/action_service_pb.js"
-import { actionUpdateTargetRequestParse } from "../v2/actionUpdateTargetRequestParse.js"
 import { actionServiceUpdateTarget } from "../v2/actionServiceUpdateTarget.js"
+import { actionUpdateTargetRequestParse } from "../v2/actionUpdateTargetRequestParse.js"
 import { endpointCommandBuild } from "./endpointCommandBuild.js"
 
 /**

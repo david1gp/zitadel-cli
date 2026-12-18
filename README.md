@@ -83,13 +83,13 @@ source control.
 
 OIDC commands use these recommended names (the `ZITADEL_*` aliases are accepted too):
 
-| Purpose | Recommended variable | Accepted aliases |
-| --- | --- | --- |
-| Issuer | `OIDC_ISSUER` | `ZITADEL_OIDC_ISSUER`, `ZITADEL_BASE_URL` |
-| Client ID | `OIDC_CLIENT_ID` | `ZITADEL_OIDC_CLIENT_ID`, `ZITADEL_CLIENT_ID` |
-| Client secret | `OIDC_CLIENT_SECRET` | `ZITADEL_OIDC_CLIENT_SECRET`, `ZITADEL_CLIENT_SECRET` |
-| Client authentication | `OIDC_CLIENT_AUTH` | `OIDC_CLIENT_AUTHENTICATION`, `ZITADEL_OIDC_CLIENT_AUTH`, `ZITADEL_OIDC_CLIENT_AUTHENTICATION`, `ZITADEL_CLIENT_AUTHENTICATION` |
-| Grant type | `OIDC_GRANT_TYPE` | `ZITADEL_OIDC_GRANT_TYPE` |
+| Purpose               | Recommended variable | Accepted aliases                                                                                                                |
+| --------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Issuer                | `OIDC_ISSUER`        | `ZITADEL_OIDC_ISSUER`, `ZITADEL_BASE_URL`                                                                                       |
+| Client ID             | `OIDC_CLIENT_ID`     | `ZITADEL_OIDC_CLIENT_ID`, `ZITADEL_CLIENT_ID`                                                                                   |
+| Client secret         | `OIDC_CLIENT_SECRET` | `ZITADEL_OIDC_CLIENT_SECRET`, `ZITADEL_CLIENT_SECRET`                                                                           |
+| Client authentication | `OIDC_CLIENT_AUTH`   | `OIDC_CLIENT_AUTHENTICATION`, `ZITADEL_OIDC_CLIENT_AUTH`, `ZITADEL_OIDC_CLIENT_AUTHENTICATION`, `ZITADEL_CLIENT_AUTHENTICATION` |
+| Grant type            | `OIDC_GRANT_TYPE`    | `ZITADEL_OIDC_GRANT_TYPE`                                                                                                       |
 
 Device authorization additionally accepts `OIDC_*`, `ZITADEL_OIDC_*`, and shorter `ZITADEL_*` forms for
 `CLIENT_ID`, `CLIENT_SECRET`, `CLIENT_AUTHENTICATION`, `DEVICE_AUTHORIZATION_ENDPOINT`, `SCOPE`, `RESOURCE`,
@@ -228,11 +228,7 @@ Fallible library operations return `Result<T>` or `PromiseResult<T>` from `@adap
 `success` rather than relying on thrown transport or validation errors:
 
 ```ts
-import {
-  ListProjectsResponseSchema,
-  messageSerialize,
-  projectServiceListProjects,
-} from "@adaptive-ds/zitadel-cli"
+import { ListProjectsResponseSchema, messageSerialize, projectServiceListProjects } from "@adaptive-ds/zitadel-cli"
 
 const result = await projectServiceListProjects({
   baseUrl: process.env.ZITADEL_BASE_URL,
@@ -275,11 +271,7 @@ available from the root export or the `@adaptive-ds/zitadel-cli/config` entry po
 `PromiseResult<...>` values:
 
 ```ts
-import {
-  credentialsConfigRead,
-  testUserIdResolve,
-  zitadelConfigResolve,
-} from "@adaptive-ds/zitadel-cli"
+import { credentialsConfigRead, testUserIdResolve, zitadelConfigResolve } from "@adaptive-ds/zitadel-cli"
 
 const selection = { project: "application" }
 const config = await zitadelConfigResolve(selection)
@@ -352,8 +344,8 @@ Targets are configured in `.env.deploy-cli` (gitignored, see [`.env.deploy-cli.e
 or in the file named by `ZITADEL_CLI_DEPLOY_ENV_FILE`. The file is parsed as text, never sourced; exported
 environment variables override it.
 
-| Variable                   | Meaning                                                            |
-| -------------------------- | ------------------------------------------------------------------ |
+| Variable                       | Meaning                                                       |
+| ------------------------------ | ------------------------------------------------------------- |
 | `ZITADEL_CLI_DEPLOY_TARGETS`   | Space separated list of targets to install on.                |
 | `ZITADEL_CLI_REQUIRED_TARGETS` | Targets whose failure fails the run; other targets only warn. |
 | `ZITADEL_CLI_SYSTEM_PREFIX`    | System-wide install prefix (default `/opt`).                  |
@@ -361,12 +353,12 @@ environment variables override it.
 
 Supported targets:
 
-| Target            | Result                                                                       |
-| ----------------- | ---------------------------------------------------------------------------- |
-| `local`           | Install for the current user in `~/.local/share/zitadel-cli` and `~/.local/bin`. |
-| `system`          | Install system-wide on this machine; requires root.                          |
-| `user@host`       | Install for that user on a remote machine over SSH.                           |
-| `user@host:system`| Install system-wide on a remote machine over SSH; the SSH user must be root. |
+| Target             | Result                                                                           |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `local`            | Install for the current user in `~/.local/share/zitadel-cli` and `~/.local/bin`. |
+| `system`           | Install system-wide on this machine; requires root.                              |
+| `user@host`        | Install for that user on a remote machine over SSH.                              |
+| `user@host:system` | Install system-wide on a remote machine over SSH; the SSH user must be root.     |
 
 ```sh
 bun run deploy:cli --dry-run                 # show the resolved targets without changing anything

@@ -2,10 +2,10 @@ import type { MessageInitShape } from "@bufbuild/protobuf"
 import type { PromiseResult } from "#result"
 import {
   AddGoogleProviderRequestSchema,
-  AdminService as GeneratedAdminService,
   type AddGoogleProviderResponse,
+  AdminService as GeneratedAdminService,
 } from "../generated/zitadel/admin_pb.js"
-import { endpointCall, type EndpointCallOptions } from "../v2/internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "../v2/internal/endpointCall.js"
 
 const addGoogleProviderAdminService = {
   ...GeneratedAdminService,

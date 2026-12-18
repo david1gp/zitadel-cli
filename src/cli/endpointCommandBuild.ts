@@ -1,8 +1,8 @@
 import type { DescMessage, MessageShape } from "@bufbuild/protobuf"
-import { createResultError, type PromiseResult } from "#result"
 import type { ApplicationContext, Command } from "@stricli/core"
 import { buildCommand } from "@stricli/core"
-import { messageSerialize, type MessageOutputFormat } from "../output/index.js"
+import { createResultError, type PromiseResult } from "#result"
+import { type MessageOutputFormat, messageSerialize } from "../output/index.js"
 
 type EndpointCommandFlags = {
   readonly baseUrl?: string

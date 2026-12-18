@@ -4,7 +4,7 @@ import {
   VerifyTOTPRegistrationRequestSchema,
   type VerifyTOTPRegistrationResponse,
 } from "../generated/zitadel/user/v2/user_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 import { UserService } from "./userService.js"
 
 export type UserServiceVerifyTOTPRegistrationRequest = MessageInitShape<typeof VerifyTOTPRegistrationRequestSchema>

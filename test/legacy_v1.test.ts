@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { generateHelpTextForAllCommands } from "@stricli/core"
-import { SERVICE_CATALOG } from "../src/index.js"
 import { zitadelCliApplication } from "../src/cli/zitadelCliApplication.js"
+import { SERVICE_CATALOG } from "../src/index.js"
 import {
   AddGoogleProviderRequestSchema,
   AddGoogleProviderResponseSchema,

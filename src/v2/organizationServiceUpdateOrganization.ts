@@ -5,7 +5,7 @@ import {
   UpdateOrganizationRequestSchema,
   type UpdateOrganizationResponse,
 } from "../generated/zitadel/org/v2/org_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type OrganizationServiceUpdateOrganizationRequest = MessageInitShape<typeof UpdateOrganizationRequestSchema>
 

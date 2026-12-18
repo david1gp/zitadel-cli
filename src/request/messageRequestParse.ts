@@ -1,6 +1,6 @@
+import { type DescMessage, fromJsonString, type MessageShape } from "@bufbuild/protobuf"
 import type { Result } from "#result"
 import { createResult, createResultError } from "#result"
-import { fromJsonString, type DescMessage, type MessageShape } from "@bufbuild/protobuf"
 
 export function messageRequestParse<Desc extends DescMessage>(schema: Desc, json: string): Result<MessageShape<Desc>> {
   const op = "messageRequestParse"

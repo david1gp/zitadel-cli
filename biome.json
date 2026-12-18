@@ -23,7 +23,7 @@
     }
   },
   "files": {
-    "includes": ["**", "!src/generated/**"]
+    "includes": ["**", "!src/generated"]
   },
   "linter": {
     "enabled": true,

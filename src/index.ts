@@ -1,7 +1,7 @@
-export { PACKAGE_VERSION, packageVersion } from "./packageVersion.js"
 export * from "./api/index.js"
 export * from "./catalog/index.js"
 export * from "./config/index.js"
 export * from "./output/index.js"
+export { PACKAGE_VERSION, packageVersion } from "./packageVersion.js"
 export * from "./protocol/index.js"
 export * from "./v2/index.js"

@@ -1,6 +1,6 @@
 import { SetExecutionResponseSchema } from "../generated/zitadel/action/v2/action_service_pb.js"
-import { actionSetExecutionRequestParse } from "../v2/actionSetExecutionRequestParse.js"
 import { actionServiceSetExecution } from "../v2/actionServiceSetExecution.js"
+import { actionSetExecutionRequestParse } from "../v2/actionSetExecutionRequestParse.js"
 import { endpointCommandBuild } from "./endpointCommandBuild.js"
 
 /**

@@ -1,8 +1,8 @@
-import type { Result } from "#result"
-import { createResult, createResultError } from "#result"
 import type { DescMessage, MessageShape } from "@bufbuild/protobuf"
 import { toJson, toJsonString } from "@bufbuild/protobuf"
 import { stringify } from "yaml"
+import type { Result } from "#result"
+import { createResult, createResultError } from "#result"
 import type { MessageOutputFormat } from "./messageOutputFormat.js"
 
 export function messageSerialize<Desc extends DescMessage>(

@@ -5,7 +5,7 @@ import {
   ListAdministratorsRequestSchema,
   type ListAdministratorsResponse,
 } from "../generated/zitadel/internal_permission/v2/internal_permission_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type InternalPermissionServiceListAdministratorsRequest = MessageInitShape<
   typeof ListAdministratorsRequestSchema

@@ -1,4 +1,4 @@
-import { ScalarType, type DescField, type DescMessage } from "@bufbuild/protobuf"
+import { type DescField, type DescMessage, ScalarType } from "@bufbuild/protobuf"
 
 export type ApiFieldDescription = {
   readonly deprecated: boolean

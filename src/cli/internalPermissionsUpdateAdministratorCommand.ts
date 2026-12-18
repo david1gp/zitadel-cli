@@ -1,6 +1,6 @@
 import { UpdateAdministratorResponseSchema } from "../generated/zitadel/internal_permission/v2/internal_permission_service_pb.js"
-import { internalPermissionUpdateAdministratorRequestParse } from "../v2/internalPermissionUpdateAdministratorRequestParse.js"
 import { internalPermissionServiceUpdateAdministrator } from "../v2/internalPermissionServiceUpdateAdministrator.js"
+import { internalPermissionUpdateAdministratorRequestParse } from "../v2/internalPermissionUpdateAdministratorRequestParse.js"
 import { endpointCommandBuild } from "./endpointCommandBuild.js"
 
 /**

@@ -3,9 +3,9 @@ import { create } from "@bufbuild/protobuf"
 import type { StreamRequest, Transport, UnaryRequest, UnaryResponse } from "@connectrpc/connect"
 import { parse as yamlParse } from "yaml"
 import {
+  AuthenticationMethodType,
   ListAuthenticationMethodTypesRequestSchema,
   ListAuthenticationMethodTypesResponseSchema,
-  AuthenticationMethodType,
 } from "../src/generated/zitadel/user/v2/user_service_pb.js"
 import { messageSerialize } from "../src/output/messageSerialize.js"
 import { zitadelBearerInterceptorCreate } from "../src/transport/zitadelBearerInterceptorCreate.js"

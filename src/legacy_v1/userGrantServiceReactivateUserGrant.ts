@@ -1,6 +1,6 @@
 import type { PromiseResult } from "#result"
-import { legacyManagementRequest } from "./legacyManagementRequest.js"
 import type { EndpointCallOptions } from "../v2/internal/endpointCall.js"
+import { legacyManagementRequest } from "./legacyManagementRequest.js"
 
 export type UserGrantServiceReactivateUserGrantOptions = EndpointCallOptions & {
   readonly fetch?: (input: string | URL | Request, init?: RequestInit) => Promise<Response>

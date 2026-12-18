@@ -1,7 +1,7 @@
 import type { ApplicationContext, Command } from "@stricli/core"
 import { buildCommand } from "@stricli/core"
 import { apiCall, apiMethodFind } from "../api/index.js"
-import { messageSerialize, type MessageOutputFormat } from "../output/index.js"
+import { type MessageOutputFormat, messageSerialize } from "../output/index.js"
 
 type ApiCallCommandFlags = {
   readonly baseUrl?: string

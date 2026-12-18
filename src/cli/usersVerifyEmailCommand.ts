@@ -1,6 +1,6 @@
 import { VerifyEmailResponseSchema } from "../generated/zitadel/user/v2/user_service_pb.js"
-import { userVerifyEmailRequestParse } from "../v2/userVerifyEmailRequestParse.js"
 import { userServiceVerifyEmail } from "../v2/userServiceVerifyEmail.js"
+import { userVerifyEmailRequestParse } from "../v2/userVerifyEmailRequestParse.js"
 import { endpointCommandBuild } from "./endpointCommandBuild.js"
 
 /**

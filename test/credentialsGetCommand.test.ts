@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test"
-import { run, type ApplicationContext } from "@stricli/core"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { zitadelConfigPaths } from "../src/config/index.js"
+import { type ApplicationContext, run } from "@stricli/core"
 import { zitadelCliApplication } from "../src/cli/zitadelCliApplication.js"
+import { zitadelConfigPaths } from "../src/config/index.js"
 
 const writeJson = async (filePath: string, value: unknown, mode?: number) => {
   await writeFile(filePath, `${JSON.stringify(value)}\n`, { mode })

@@ -1,17 +1,17 @@
 import { describe, expect, test } from "bun:test"
 import { create, fromJson, toJson } from "@bufbuild/protobuf"
-import { messageSerialize } from "../src/index.js"
-import {
-  EmailProviderRestrictionsSchema as V1EmailProviderRestrictionsSchema,
-  EmailProviderSchema,
-} from "../src/generated/zitadel/settings_pb.js"
 import {
   EmailProviderRestrictionsSchema,
   EmailProviderSendingLimitSchema,
 } from "../src/generated/zitadel/settings/v2/email_provider_pb.js"
 import { GetGeneralSettingsResponseSchema } from "../src/generated/zitadel/settings/v2/settings_service_pb.js"
-import * as legacyV1 from "../src/legacy_v1/index.js"
+import {
+  EmailProviderSchema,
+  EmailProviderRestrictionsSchema as V1EmailProviderRestrictionsSchema,
+} from "../src/generated/zitadel/settings_pb.js"
 import * as stableRoot from "../src/index.js"
+import { messageSerialize } from "../src/index.js"
+import * as legacyV1 from "../src/legacy_v1/index.js"
 import * as v2 from "../src/v2/index.js"
 
 const restrictedJson = {
