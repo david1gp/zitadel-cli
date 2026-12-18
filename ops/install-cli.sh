@@ -114,7 +114,8 @@ resolve_bun() {
       printf 'Bun not found. Install the toolchain Bun at /usr/local/bin/bun.\n' >&2
       return 1
     fi
-    if [[ "$candidate" == "$HOME"/* ]]; then
+    # Systemd system units may run without HOME; the home check only applies when it is set.
+    if [[ -n "${HOME:-}" && "$candidate" == "$HOME"/* ]]; then
       printf 'Bun for a system-wide installation must not come from a user home (%s). Install the toolchain Bun at /usr/local/bin/bun.\n' "$candidate" >&2
       return 1
     fi
