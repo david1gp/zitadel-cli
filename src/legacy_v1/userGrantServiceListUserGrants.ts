@@ -12,8 +12,7 @@ export type UserGrantServiceListUserGrantsRequest = {
 }
 
 export type UserGrantSearchQuery =
-  | { readonly projectIdQuery: { readonly projectId: string } }
-  | { readonly userIdQuery: { readonly userId: string } }
+  { readonly projectIdQuery: { readonly projectId: string } } | { readonly userIdQuery: { readonly userId: string } }
 
 export const UserGrantState = {
   UNSPECIFIED: 0,

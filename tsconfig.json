@@ -13,6 +13,10 @@
     "incremental": true,
     "tsBuildInfoFile": "./build/tsconfig.tsbuildinfo",
     "allowJs": true,
+    "paths": {
+      "@adaptive-ds/zitadel-cli": ["./src/index.ts"],
+      "@adaptive-ds/zitadel-cli/config": ["./src/config/index.ts"]
+    },
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "useDefineForClassFields": true,
