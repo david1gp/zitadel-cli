@@ -14,9 +14,7 @@ const oauthTokenRequestDiscoverySchema = v.object({
 })
 
 export type OauthTokenRequestParameters =
-  | Readonly<Record<string, string>>
-  | ReadonlyArray<readonly [string, string]>
-  | URLSearchParams
+  Readonly<Record<string, string>> | ReadonlyArray<readonly [string, string]> | URLSearchParams
 
 export type OauthTokenRequestOptions = {
   readonly allowInsecureRequests?: boolean
