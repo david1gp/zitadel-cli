@@ -76,7 +76,7 @@
     "@bufbuild/protoc-gen-es": "2.14.0",
     "@connectrpc/protoc-gen-connect-es": "1.7.0",
     "@types/bun": "^1.3.13",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "prettier": {
     "semi": false,
