@@ -55,8 +55,8 @@
     "deploy:cli": "bash ./ops/deploy-cli.sh",
     "test:deploy-cli": "bash ./test/deployCliShell.test.sh",
     "release": "bash ./ops/release.sh",
-    "format": "biome format --write src test package.json tsconfig.json tsconfig.lib.json biome.json bunfig.toml cliff.toml buf.gen.yaml",
-    "format:check": "biome format src test package.json tsconfig.json tsconfig.lib.json biome.json bunfig.toml cliff.toml buf.gen.yaml"
+    "format": "biome format --write .",
+    "format:check": "biome format ."
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.2.26",
@@ -71,7 +71,7 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
+    "@biomejs/biome": "^2.6.11",
     "@bufbuild/buf": "1.69.0",
     "@bufbuild/protoc-gen-es": "2.14.0",
     "@connectrpc/protoc-gen-connect-es": "1.7.0",

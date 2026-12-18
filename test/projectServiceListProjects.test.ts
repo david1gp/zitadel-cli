@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { create } from "@bufbuild/protobuf"
 import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import type { StreamRequest, UnaryRequest, UnaryResponse, Transport } from "@connectrpc/connect"
+import { create } from "@bufbuild/protobuf"
+import type { StreamRequest, Transport, UnaryRequest, UnaryResponse } from "@connectrpc/connect"
 import { parse as yamlParse } from "yaml"
 import { zitadelConfigCreate } from "../src/config/index.js"
 import {

@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test"
-import { create, type DescMessage, type DescMethodUnary, type MessageInitShape } from "@bufbuild/protobuf"
-import type { Transport, UnaryResponse } from "@connectrpc/connect"
 import { mkdtemp, rm, writeFile } from "node:fs/promises"
-import { parse as yamlParse } from "yaml"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
+import { create, type DescMessage, type DescMethodUnary, type MessageInitShape } from "@bufbuild/protobuf"
+import type { Transport, UnaryResponse } from "@connectrpc/connect"
+import { parse as yamlParse } from "yaml"
 import { apiCall, apiCatalogList, apiMetadataSerialize, apiMethodDescribe, apiMethodFind } from "../src/api/index.js"
 import {
+  type ListProjectsResponse,
   ListProjectsResponseSchema,
   ProjectService,
-  type ListProjectsResponse,
 } from "../src/generated/zitadel/project/v2/project_service_pb.js"
 
 describe("API discovery", () => {

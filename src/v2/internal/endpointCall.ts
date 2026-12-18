@@ -1,5 +1,5 @@
 import type { DescMessage, DescService, MessageInitShape } from "@bufbuild/protobuf"
-import { createClient, type Client, type Transport } from "@connectrpc/connect"
+import { type Client, createClient, type Transport } from "@connectrpc/connect"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import type { ZitadelConfig } from "../../config/zitadelConfig.js"
 import { zitadelConfigCreate } from "../../config/zitadelConfigCreate.js"

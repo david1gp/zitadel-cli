@@ -1,6 +1,6 @@
 import { createResult, createResultError, type PromiseResult, type Result } from "#result"
-import { legacyManagementRequest } from "./legacyManagementRequest.js"
 import type { EndpointCallOptions } from "../v2/internal/endpointCall.js"
+import { legacyManagementRequest } from "./legacyManagementRequest.js"
 
 export type AdminServiceListOrganizationsRequest = {
   readonly query: {

@@ -1,6 +1,6 @@
+import { readFile } from "node:fs/promises"
 import type { DescMessage, MessageInitShape } from "@bufbuild/protobuf"
 import { createResult, createResultError, type PromiseResult } from "#result"
-import { readFile } from "node:fs/promises"
 import { messageRequestParse } from "../../request/messageRequestParse.js"
 
 type EndpointRequestParseDefinition<Desc extends DescMessage> = {

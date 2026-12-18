@@ -1,5 +1,5 @@
-import { createResult, createResultError, type Result } from "#result"
 import { stringify } from "yaml"
+import { createResult, createResultError, type Result } from "#result"
 
 export type ApiOutputFormat = "json" | "yaml"
 

@@ -1,5 +1,5 @@
 import type { MethodCatalogEntry } from "../catalog/index.js"
-import { apiMessageDescribe, type ApiMessageDescription } from "./apiMessageDescribe.js"
+import { type ApiMessageDescription, apiMessageDescribe } from "./apiMessageDescribe.js"
 import { apiPolicy } from "./apiPolicy.js"
 
 export type ApiMethodDescription = {

@@ -5,7 +5,7 @@ import {
   ListPublicKeysRequestSchema,
   type ListPublicKeysResponse,
 } from "../generated/zitadel/action/v2/action_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type ActionServiceListPublicKeysRequest = MessageInitShape<typeof ListPublicKeysRequestSchema>
 

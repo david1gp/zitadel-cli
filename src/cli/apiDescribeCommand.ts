@@ -1,12 +1,12 @@
 import type { ApplicationContext, Command } from "@stricli/core"
 import { buildCommand } from "@stricli/core"
 import {
+  type ApiOutputFormat,
   apiMetadataSerialize,
   apiMethodDescribe,
   apiMethodFind,
   apiServiceDescribe,
   apiServiceFind,
-  type ApiOutputFormat,
 } from "../api/index.js"
 
 type ApiDescribeCommandFlags = {

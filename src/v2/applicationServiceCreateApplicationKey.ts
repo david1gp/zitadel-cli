@@ -5,7 +5,7 @@ import {
   CreateApplicationKeyRequestSchema,
   type CreateApplicationKeyResponse,
 } from "../generated/zitadel/application/v2/application_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type ApplicationServiceCreateApplicationKeyRequest = MessageInitShape<typeof CreateApplicationKeyRequestSchema>
 

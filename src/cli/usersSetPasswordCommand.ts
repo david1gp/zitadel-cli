@@ -1,6 +1,6 @@
 import { SetPasswordResponseSchema } from "../generated/zitadel/user/v2/user_service_pb.js"
-import { userSetPasswordRequestParse } from "../v2/userSetPasswordRequestParse.js"
 import { userServiceSetPassword } from "../v2/userServiceSetPassword.js"
+import { userSetPasswordRequestParse } from "../v2/userSetPasswordRequestParse.js"
 import { endpointCommandBuild } from "./endpointCommandBuild.js"
 
 /**

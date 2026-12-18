@@ -1,8 +1,8 @@
 import type { ApplicationContext, Command } from "@stricli/core"
 import { buildCommand } from "@stricli/core"
 import {
-  userGrantServiceListUserGrants,
   type UserGrantServiceListUserGrantsRequest,
+  userGrantServiceListUserGrants,
 } from "../legacy_v1/userGrantServiceListUserGrants.js"
 import { usersGrantsCommandSupport } from "./usersGrantsCommandSupport.js"
 

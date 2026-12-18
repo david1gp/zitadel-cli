@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import type { Transport } from "@connectrpc/connect"
 import { create } from "@bufbuild/protobuf"
+import type { Transport } from "@connectrpc/connect"
 import { parse as yamlParse } from "yaml"
-import { AddGoogleProviderRequestSchema, AddGoogleProviderResponseSchema } from "../src/generated/zitadel/admin_pb.js"
 import { adminAddGoogleProviderCommand } from "../src/cli/adminAddGoogleProviderCommand.js"
+import { AddGoogleProviderRequestSchema, AddGoogleProviderResponseSchema } from "../src/generated/zitadel/admin_pb.js"
 import {
   adminAddGoogleProviderRequestParse,
   adminServiceAddGoogleProvider,

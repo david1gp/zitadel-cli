@@ -2,10 +2,10 @@ import type { MessageInitShape } from "@bufbuild/protobuf"
 import type { PromiseResult } from "#result"
 import {
   DeleteAdministratorRequestSchema,
-  InternalPermissionService,
   type DeleteAdministratorResponse,
+  InternalPermissionService,
 } from "../generated/zitadel/internal_permission/v2/internal_permission_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type InternalPermissionServiceDeleteAdministratorRequest = MessageInitShape<
   typeof DeleteAdministratorRequestSchema

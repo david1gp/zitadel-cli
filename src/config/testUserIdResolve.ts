@@ -1,5 +1,5 @@
 import { createResult, createResultError, type PromiseResult } from "#result"
-import { credentialsConfigRead, type CredentialsConfigReadOptions } from "./credentialsConfigRead.js"
+import { type CredentialsConfigReadOptions, credentialsConfigRead } from "./credentialsConfigRead.js"
 
 export type TestUserIdResolveOptions = CredentialsConfigReadOptions & {
   readonly user: string

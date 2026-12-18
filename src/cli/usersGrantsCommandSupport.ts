@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises"
-import { createResult, createResultError, type PromiseResult, type Result } from "#result"
 import { stringify } from "yaml"
+import { createResult, createResultError, type PromiseResult, type Result } from "#result"
 import { testUserIdResolve } from "../config/testUserIdResolve.js"
-import { zitadelConfigCreate, type ZitadelConfigCreateOptions } from "../config/zitadelConfigCreate.js"
+import { type ZitadelConfigCreateOptions, zitadelConfigCreate } from "../config/zitadelConfigCreate.js"
 import type { ZitadelConfigEnvironment } from "../config/zitadelConfigPaths.js"
 
 type UserGrantsCommandConfigOptions = Omit<ZitadelConfigCreateOptions, "config"> & {

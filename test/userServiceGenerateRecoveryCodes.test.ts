@@ -8,8 +8,8 @@ import {
 } from "../src/generated/zitadel/user/v2/user_service_pb.js"
 import { messageSerialize } from "../src/output/messageSerialize.js"
 import { zitadelBearerInterceptorCreate } from "../src/transport/zitadelBearerInterceptorCreate.js"
-import { UserService } from "../src/v2/userService.js"
 import { userGenerateRecoveryCodesRequestParse } from "../src/v2/userGenerateRecoveryCodesRequestParse.js"
+import { UserService } from "../src/v2/userService.js"
 import { userServiceGenerateRecoveryCodes } from "../src/v2/userServiceGenerateRecoveryCodes.js"
 
 describe("UserService.GenerateRecoveryCodes", () => {

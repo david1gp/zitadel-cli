@@ -5,7 +5,7 @@ import {
   UpdateProjectRoleRequestSchema,
   type UpdateProjectRoleResponse,
 } from "../generated/zitadel/project/v2/project_service_pb.js"
-import { endpointCall, type EndpointCallOptions } from "./internal/endpointCall.js"
+import { type EndpointCallOptions, endpointCall } from "./internal/endpointCall.js"
 
 export type ProjectServiceUpdateProjectRoleRequest = MessageInitShape<typeof UpdateProjectRoleRequestSchema>
 

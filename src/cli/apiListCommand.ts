@@ -1,6 +1,6 @@
 import type { ApplicationContext, Command } from "@stricli/core"
 import { buildCommand } from "@stricli/core"
-import { apiCatalogList, apiMetadataSerialize, type ApiOutputFormat } from "../api/index.js"
+import { type ApiOutputFormat, apiCatalogList, apiMetadataSerialize } from "../api/index.js"
 
 type ApiListCommandFlags = {
   readonly apiVersion?: "legacy_v1" | "v2"

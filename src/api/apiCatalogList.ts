@@ -1,7 +1,7 @@
 import type { ServiceCatalogEntry } from "../catalog/index.js"
 import { SERVICE_CATALOG } from "../catalog/index.js"
 import { apiPolicy } from "./apiPolicy.js"
-import { apiServiceDescribe, type ApiServiceDescription } from "./apiServiceDescribe.js"
+import { type ApiServiceDescription, apiServiceDescribe } from "./apiServiceDescribe.js"
 
 export type ApiCatalogListOptions = {
   readonly apiVersion?: ServiceCatalogEntry["apiVersion"]

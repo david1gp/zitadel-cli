@@ -9,9 +9,9 @@ import {
 } from "../src/generated/zitadel/user/v2/user_service_pb.js"
 import { messageSerialize } from "../src/output/messageSerialize.js"
 import { zitadelBearerInterceptorCreate } from "../src/transport/zitadelBearerInterceptorCreate.js"
-import { userVerifyEmailRequestParse } from "../src/v2/userVerifyEmailRequestParse.js"
 import { UserService } from "../src/v2/userService.js"
 import { userServiceVerifyEmail } from "../src/v2/userServiceVerifyEmail.js"
+import { userVerifyEmailRequestParse } from "../src/v2/userVerifyEmailRequestParse.js"
 
 describe("UserService.VerifyEmail", () => {
   test("parses the generated protobuf JSON request", async () => {
