@@ -25,11 +25,7 @@ export { zitadelConfigSchema } from "./zitadelConfig.js"
 export type { ZitadelConfigCreateOptions } from "./zitadelConfigCreate.js"
 export { zitadelConfigCreate } from "./zitadelConfigCreate.js"
 export { zitadelConfigPath } from "./zitadelConfigPath.js"
-export type {
-  ZitadelConfigEnvironment,
-  ZitadelConfigPathOptions,
-  ZitadelConfigPaths,
-} from "./zitadelConfigPaths.js"
+export type { ZitadelConfigEnvironment, ZitadelConfigPathOptions, ZitadelConfigPaths } from "./zitadelConfigPaths.js"
 export { zitadelConfigPaths } from "./zitadelConfigPaths.js"
 export type { ZitadelConfigResolution } from "./zitadelConfigResolution.js"
 export type { ZitadelConfigResolveOptions } from "./zitadelConfigResolve.js"

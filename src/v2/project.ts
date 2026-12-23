@@ -59,10 +59,7 @@ export type {
   ProjectServiceDeleteProjectGrantRequest,
 } from "./projectServiceDeleteProjectGrant.js"
 export { projectServiceDeleteProjectGrant } from "./projectServiceDeleteProjectGrant.js"
-export type {
-  ProjectServiceGetProjectOptions,
-  ProjectServiceGetProjectRequest,
-} from "./projectServiceGetProject.js"
+export type { ProjectServiceGetProjectOptions, ProjectServiceGetProjectRequest } from "./projectServiceGetProject.js"
 export { projectServiceGetProject } from "./projectServiceGetProject.js"
 export type {
   ProjectServiceListProjectGrantsOptions,
