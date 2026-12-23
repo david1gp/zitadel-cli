@@ -55,8 +55,9 @@
     "deploy:cli": "bash ./ops/deploy-cli.sh",
     "test:deploy-cli": "bash ./test/deployCliShell.test.sh",
     "release": "bash ./ops/release.sh",
-    "format": "biome format --write .",
-    "format:check": "biome format ."
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.2.26",
@@ -71,17 +72,11 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@bufbuild/buf": "1.69.0",
     "@bufbuild/protoc-gen-es": "2.14.0",
     "@connectrpc/protoc-gen-connect-es": "1.7.0",
     "@types/bun": "^1.3.13",
     "typescript": "^7.1.2"
-  },
-  "prettier": {
-    "semi": false,
-    "printWidth": 120,
-    "trailingComma": "all"
   },
   "imports": {
     "#result": "@adaptive-ds/result"

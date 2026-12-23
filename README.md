@@ -311,7 +311,7 @@ bun run generate:proto
 ```
 
 Then review generated diffs, the policy-filtered catalog, official documentation URLs, and all checks. Generated
-files are excluded from Biome formatting but are required for type checking and builds.
+files are excluded from `bun fmt` and `bun lint` but are required for type checking and builds.
 
 ## Development and release
 
