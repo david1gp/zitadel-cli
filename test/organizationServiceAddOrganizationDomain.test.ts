@@ -29,6 +29,23 @@ describe("OrganizationService.AddOrganizationDomain", () => {
     expect(result.data.domain).toBe("example.com")
   })
 
+  test("parses the is_verified request field as isVerified", async () => {
+    const result = await organizationAddOrganizationDomainRequestParse({
+      json: JSON.stringify({
+        domain: "example.com",
+        isVerified: true,
+        organizationId: "organization-1",
+      }),
+    })
+
+    expect(result.success).toBe(true)
+    if (!result.success) {
+      return
+    }
+
+    expect(result.data.isVerified).toBe(true)
+  })
+
   test("returns JSON and YAML using protobuf serialization", () => {
     const response = create(AddOrganizationDomainResponseSchema, {})
 
@@ -73,6 +90,47 @@ describe("OrganizationService.AddOrganizationDomain", () => {
       success: false,
       op: "organizationServiceAddOrganizationDomain",
       errorMessage: "request failed",
+    })
+  })
+
+  test("sends isVerified in the Connect client unary request", async () => {
+    const response = create(AddOrganizationDomainResponseSchema, {})
+    const sentRequests: unknown[] = []
+    const transport = {
+      stream: async () => {
+        throw new Error("unexpected stream")
+      },
+      unary: async (_method: unknown, _signal: unknown, _timeoutMs: unknown, _header: unknown, input: unknown) => {
+        sentRequests.push(input)
+        return {
+          header: new Headers(),
+          message: response,
+          service: OrganizationService,
+          stream: false,
+          trailer: new Headers(),
+        }
+      },
+    } as unknown as Transport
+
+    const result = await organizationServiceAddOrganizationDomain({
+      config: {
+        baseUrl: "https://example.test",
+        token: "token",
+      },
+      request: {
+        domain: "example.com",
+        isVerified: true,
+        organizationId: "organization-1",
+      },
+      transport,
+    })
+
+    expect(result.success).toBe(true)
+    expect(sentRequests).toHaveLength(1)
+    expect(sentRequests[0]).toMatchObject({
+      domain: "example.com",
+      isVerified: true,
+      organizationId: "organization-1",
     })
   })
 

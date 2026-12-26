@@ -13,4 +13,13 @@ zitadel-cli organizations add-organization-domain \
   --request-json '{"organizationId":"organization-id","domain":"example.com"}'
 ```
 
+Set `isVerified` to `true` to add the domain as verified without DNS or HTTP verification. This also marks an already
+added, pending domain as verified. It requires the `org.domain.verify` permission, which the instance roles `IAM_OWNER`
+and `IAM_ORG_MANAGER` have by default:
+
+```sh
+zitadel-cli organizations add-organization-domain \
+  --request-json '{"organizationId":"organization-id","domain":"example.com","isVerified":true}'
+```
+
 Use `--request-file path/to/request.json` for a checked-in request. The flags `--base-url`, `--token`, and `--env-file` override the corresponding `ZITADEL_BASE_URL` and `ZITADEL_TOKEN` values with precedence: flags, process environment, then the explicitly selected `.env` file. Output defaults to JSON; use `--output yaml` for YAML.
