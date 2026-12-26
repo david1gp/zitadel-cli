@@ -132,8 +132,12 @@ export const OrganizationService = {
      *
      * Add a new domain to an organization. The domains are used to identify to which organization a user belongs.
      *
+     * Set `is_verified` to add the domain as verified without DNS or HTTP verification,
+     * or to mark an already added, pending domain as verified.
+     *
      * Required permission:
      *  - `org.write`
+     *  - `org.domain.verify` (only if `is_verified` is set)
      *
      * @generated from rpc zitadel.org.v2.OrganizationService.AddOrganizationDomain
      */

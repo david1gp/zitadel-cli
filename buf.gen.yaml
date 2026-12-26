@@ -1,7 +1,7 @@
 version: v2
 clean: true
 inputs:
-  - tarball: https://github.com/zitadel/zitadel/archive/f880ef0fb5d9036863b7ff8215fbf01ee90db53f.tar.gz
+  - tarball: https://github.com/zitadel/zitadel/archive/b1aad4be89f27701400946460578f998db486d6e.tar.gz
     compression: gzip
     strip_components: 1
     subdir: proto
@@ -24,6 +24,7 @@ plugins:
       - zitadel.settings.v2.EmailProviderRestrictions
       - zitadel.settings.v2.EmailProviderSendingLimit
       - zitadel.settings.v2.GetGeneralSettingsResponse
+      - zitadel.management.v1.AddOrgDomainRequest
   - local: protoc-gen-connect-es
     out: src/generated
     include_imports: true

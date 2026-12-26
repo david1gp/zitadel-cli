@@ -1,14 +1,14 @@
 # ZITADEL protobuf source
 
-The generation input is the ZITADEL `v4.22.0` release, resolved to commit
-`f880ef0fb5d9036863b7ff8215fbf01ee90db53f`. The immutable source archive and
+The generation input is the ZITADEL `v4.23.2` release, resolved to commit
+`b1aad4be89f27701400946460578f998db486d6e`. The immutable source archive and
 the selected service types are recorded in `../buf.gen.yaml`.
 
-Source: https://github.com/zitadel/zitadel/tree/v4.22.0/proto
+Source: https://github.com/zitadel/zitadel/tree/v4.23.2/proto
 
 The protobuf definitions are redistributed under the terms of the upstream
 ZITADEL project license. See the upstream repository's `LICENSE` file:
-https://github.com/zitadel/zitadel/blob/v4.22.0/LICENSE
+https://github.com/zitadel/zitadel/blob/v4.23.2/LICENSE
 
 The upstream `buf.lock` pins these imported modules:
 
